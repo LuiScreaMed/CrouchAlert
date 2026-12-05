@@ -14,7 +14,7 @@ internal class GameInstaller : Installer
 
     public override void InstallBindings()
     {
-        if (_config.Enable)
+        if (_config.Enable && Container.HasBinding<BeatmapLevel>())
         {
             Container.Bind<AlertView>().FromNewComponentAsViewController().AsSingle();
             Container.BindInterfacesAndSelfTo<CrouchAlertController>().FromNewComponentOnNewGameObject().AsSingle().NonLazy();
